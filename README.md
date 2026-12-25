@@ -92,7 +92,3 @@ Install [Rust](https://rustup.rs), then run `build.bat`. It makes `dist\AuraWinS
 
 Settings are in `%AppData%\AuraWin\settings.json`, the same file AuraWin 2 used.
 
-## Credits
-
-- Inspired by [Lumn](https://www.trylumn.xyz/) for macOS
-- Fonts: [Poppins](https://github.com/itfoundry/Poppins) and [Inter](https://github.com/rsms/inter), under the SIL Open Font License
