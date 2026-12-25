@@ -1,139 +1,98 @@
+<div align="center">
+
+<img src="docs/logo.png" width="96" alt="">
+
 # AuraWin
 
-An ambient edge-light for Windows: it reads whatever's currently playing system-wide,
-pulls a vivid color palette out of the album art, and animates a customizable glowing
-band around your screen's edges — corner to corner, in sync with the bass and vocals.
+**A light round your screen that moves with your music.**
 
-Inspired by [Lumn](https://www.trylumn.xyz/) for macOS, rebuilt for Windows with more
-customization: independent bass/mid-high reactivity, multiple color modes, adjustable
-waveform shape/thickness/count, and a frame-rate control for GPU usage.
+Play something in Spotify, Apple Music, a browser or almost any other player. AuraWin takes the colours from the album cover and runs them round the edge of your screen, in time with the sound.
 
-![AuraWin Demo](assets/AuraWin.gif)
+[**Download AuraWinSetup.exe**](../../releases/latest)
 
-![AuraWin Demo](assets/AuraWin2.gif)
+Windows 10 and 11, 64-bit
 
-## Features
+<img src="docs/hero.gif" width="720" alt="Light flowing round the edge of a desktop, changing colour with each song">
 
-- **Always-on, click-through overlay** — sits on top of every app without blocking
-  clicks or keyboard input, and never shows up in the taskbar or Alt+Tab.
-- **Color synced to what's playing**
-  - **Album Art (Gradient)** — a smooth gradient across the most vivid colors
-    pulled from the current track's cover art.
-  - **Album Art (Solid)** — the single most vivid color from the cover art.
-  - **Rainbow** — a true full-spectrum rainbow gradient.
-  - **Single Color** — pick one exact color yourself from a color picker.
-  - Falls back to a deterministic color derived from the track title/artist for
-    sources that don't expose real album art to Windows (common with some
-    browser-based/web players).
-- **Independent audio reactivity**
-  - **Bass** drives the glow's height (amplitude) and brightness punch.
-  - **Mid/high** (vocals, hats, cymbals) drives how fast the light flows around
-    the loop.
-  - Each has its own 0–100% sensitivity slider, plus a master "Reactivity" dial.
-- **Customizable waveform** — shape (Sine / Triangle / Pulse / SmoothBlob),
-  thickness, how many ripples loop around the screen (1–3, with real gaps between
-  them at 2–3), and amplitude.
-- **Adjustable glow, brightness, and saturation** — including a contrast halo so
-  the light stays visible even against a similarly-colored background.
-- **Display modes** — always visible, or only while something's actually playing.
-- **Frame rate control (10–240 fps)** — with a warning above 60fps, since this
-  directly trades off against GPU usage.
-- **System tray** — quick access to Settings, a debug/diagnostics overlay toggle,
-  and Quit.
+</div>
 
-## Download
-Download `AuraWinSetup.exe`, running it installs AuraWin into Program
-Files with a Start Menu entry and a proper uninstaller, like any normal Windows app.
+## What it does
 
-## Requirements
+- **Colours from the cover** of whatever is playing, or a rainbow, or one colour of your own.
+- **Follows the sound.** Bass, beats and voices each move the light in their own way.
+- **Stays out of the way.** You click straight through it, and it slips back into the edge when the music stops.
+- **Every display has its own look.**
+- **Goes round a notch or pill** at the top of the screen, such as Fenn's.
+- Written in Rust on Direct3D 11. One small file, nothing else to install.
 
-- Windows 10 (build 19041+) or Windows 11
+## A few of the looks
 
-On first launch, Windows will ask permission for AuraWin to read media session info
-— this is what lets it see the current track and album art. It never accesses your
-microphone; audio levels are read via WASAPI **loopback** capture (the system output),
-not any input device.
+<table>
+<tr><td align="center"><img src="docs/ring.gif" width="280" alt="Full ring"><br><sub>Full ring</sub></td><td align="center"><img src="docs/stretch.gif" width="280" alt="One stretch"><br><sub>One stretch</sub></td><td align="center"><img src="docs/sparkles.gif" width="280" alt="Sparkles"><br><sub>Sparkles</sub></td></tr>
+<tr><td align="center"><img src="docs/pill.gif" width="280" alt="Round a pill at the top"><br><sub>Round a pill</sub></td><td align="center"><img src="docs/rainbow.gif" width="280" alt="Rainbow"><br><sub>Rainbow</sub></td><td align="center"><img src="docs/corners.gif" width="280" alt="Rounded corners"><br><sub>Rounded corners</sub></td></tr>
+</table>
+
+### One song, two displays
+
+<img src="docs/two-displays.gif" width="860" alt="Two displays playing the same song, a full ring on the left and a blue stretch with sparkles on the right">
+
+<sub>These pictures are drawn by AuraWin's own renderer over an illustrated desktop, moving to a test beat.</sub>
+
+## Install
+
+1. Download **AuraWinSetup.exe** from the [latest release](../../releases/latest).
+2. Run it and click **Install AuraWin**. It installs for your user only and needs no administrator.
+3. Play some music.
+
+<img src="docs/installer.png" width="560" alt="The AuraWin installer">
+
+Windows may show "Windows protected your PC", because the file isn't signed with a paid certificate. If you trust it, click **More info**, then **Run anyway**.
+
+**Updating:** run the newer AuraWinSetup.exe. If you have AuraWin 2, it can uninstall that first or install over it. Your settings are kept either way.
+
+**Removing:** go to Windows **Settings > Apps > AuraWin > Uninstall**. Your settings stay unless you tick the box to delete them.
 
 ## Using it
 
-AuraWin runs from the **system tray** (look for its icon near the clock, including
-inside the hidden-icons overflow arrow). Right-click it for:
-- **Settings** — opens the customization window (also opens on double-click)
-- **Show debug overlay** — toggles an on-screen readout of live audio
-  levels/capture status, useful if something looks wrong
-- **Quit**
+AuraWin lives next to the clock. Click its icon for the settings, or right-click to turn the light off or quit.
 
-### Settings reference
+<img src="docs/settings.gif" width="720" alt="AuraWin's settings: changing the light and watching it change in the small picture of the screen">
 
-**Color**
-| Control | What it does |
-|---|---|
-| Color mode | AlbumArtGradient / AlbumArtSolid / Rainbow / SingleColor |
-| Sample points from album art | 3 or 4 — how many colors to pull for gradient mode |
-| Pick color... | Only shown in SingleColor mode — opens a color picker |
-| Saturation | 0–250%; also raises the minimum saturation floor so muted album art still looks vivid |
-| Glow / brightness | Bloom size and baseline brightness |
+- The small screens at the top show your real light and change as you do. Click one to edit that display.
+- Double-click a slider to put it back.
+- **Copy to all** gives every display the same look.
 
-**Waveform**
-| Control | What it does |
-|---|---|
-| Shape | Sine / Triangle / Pulse / SmoothBlob |
-| Thickness | Base width of the glowing band |
-| Wave count | 1 = one continuous wave around the loop; 2-3 = that many, with gaps between them |
-| Amplitude | Max reach of the bass-driven height punch |
-| Overall reactivity | Master multiplier over both sensitivities below |
-| Bass sensitivity | How much bass drives height + brightness |
-| Mid/high sensitivity | How much vocals/hats/cymbals drive flow speed |
+<table>
+<tr><td align="center"><img src="docs/settings-light.png" width="280" alt="Light settings"><br><sub>Light</sub></td><td align="center"><img src="docs/settings-colour.png" width="280" alt="Colour settings"><br><sub>Colour</sub></td><td align="center"><img src="docs/settings-notch.png" width="280" alt="Shape and notch settings"><br><sub>Shape & notch</sub></td></tr>
+</table>
 
-**Behavior**
-| Control | What it does |
-|---|---|
-| Display mode | Always on, or only while media is playing |
-| Launch at login | *(UI present; not yet wired to the Windows registry — see Roadmap)* |
+## If something isn't right
 
-**Performance**
-| Control | What it does |
-|---|---|
-| Frame rate | 10–240 fps; a warning appears above 60fps since higher costs more GPU |
+- **No light:** check that the song shows in Windows' own media pop-up, or choose **General > Whenever there is sound**.
+- **It goes round the wrong thing at the top:** use **Shape & notch > Fixed shape** and set the size yourself.
+- **It isn't in your recordings:** turn on **General > Show in recordings and screen sharing**.
+- **Slow:** lower the frame rate, or choose **Saver**, in **General**.
+- **Anything else:** open an issue and attach `%AppData%\AuraWin\aurawin-rs.log`.
 
-Settings are saved automatically to `%AppData%\AuraWin\settings.json`.
+AuraWin listens to what your PC plays, never to the microphone, and sends nothing anywhere.
 
-## How it works (brief)
+## Building it yourself
 
-- **Now-playing + album art**: `Services/MediaSessionService.cs` uses Windows'
-  `GlobalSystemMediaTransportControlsSessionManager` (SMTC) — the same system that
-  powers the media overlay on your lock screen / volume flyout.
-- **Audio reactivity**: `Services/AudioLevelService.cs` captures system output via
-  WASAPI loopback and splits it into bass/mid-high bands using simple IIR filters,
-  each with its own fast-attack/slow-decay envelope follower.
-- **Color selection**: `Services/ColorExtractor.cs` downsamples the album art,
-  clusters it into candidate colors, and scores each by saturation + a
-  mid-lightness preference (similar to Android's "Vibrant" palette extraction) —
-  not just whichever color covers the most pixels.
-- **Rendering**: `Overlay/EdgeGlowCanvas.cs` draws one continuous filled shape per
-  frame — a rounded-rectangle "picture frame" whose inner edge undulates with the
-  audio-reactive wave — rather than many small strokes, so it reads as one smooth
-  band of light.
-- **The overlay window itself**: `Overlay/OverlayWindow.xaml(.cs)` spans the full
-  virtual desktop, borderless and transparent; `Overlay/NativeMethods.cs` applies
-  the Win32 extended styles (`WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_TOOLWINDOW`)
-  that make it click-through and hidden from the taskbar/Alt+Tab.
+Install [Rust](https://rustup.rs), then run `build.bat`. It makes `dist\AuraWinSetup.exe`, and `target\release\aurawin.exe`, which runs without installing.
 
-## Roadmap / known limitations
+| | |
+| --- | --- |
+| `src/render.rs`, `src/overlay.rs` | the light on each display |
+| `src/visual.rs` | how it follows the music |
+| `src/audio.rs`, `src/media.rs` | the sound and the album cover |
+| `src/notch.rs` | finding a pill at the top |
+| `src/gpu.rs`, `renderer/`, `assets/aurawin_d3d11_v50.dll` | the Direct3D renderer, its source and the built file |
+| `src/settings_ui.rs`, `src/theme.rs`, `src/light.rs` | settings and its live picture |
+| `setup/` | the installer and its music |
 
-- "Launch at login" is a working UI toggle but doesn't yet write the Windows
-  registry Run key
-- Per-monitor targeting isn't implemented yet — the overlay always spans the
-  full virtual desktop (all monitors)
-- No auto-update mechanism
-- Sources that don't expose real album art to SMTC (some browser/web players)
-  use a text-derived fallback palette rather than the actual cover art
-
-## License
-
-*(Add whichever license you'd like — MIT is a common choice for a small utility
-like this. Create a `LICENSE` file in the repo root and reference it here.)*
+Settings are in `%AppData%\AuraWin\settings.json`, the same file AuraWin 2 used.
 
 ## Credits
 
-Inspired by [Lumn](https://www.trylumn.xyz/) for macOS.
+- Inspired by [Lumn](https://www.trylumn.xyz/) for macOS
+- Fonts: [Poppins](https://github.com/itfoundry/Poppins) and [Inter](https://github.com/rsms/inter), under the SIL Open Font License
